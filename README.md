@@ -2,7 +2,7 @@
 
 Personal dotfiles and environment configurations tailored for a sleek, unified, and high-performance Linux and Wayland desktop experience.
 
-Built with a consistent aesthetic using the **Catppuccin Mocha** palette, **JetBrainsMono Nerd Font**, and coordinated keybindings across all tools.
+It covers the terminal, editor and shell, with [Claude Code](https://claude.com/claude-code) support built into the terminal.
 
 ---
 
@@ -10,10 +10,11 @@ Built with a consistent aesthetic using the **Catppuccin Mocha** palette, **JetB
 
 ```text
 .
-├── kitty/                   # Kitty terminal configuration
-│   ├── kitty.conf           # Main configuration (fonts, window, cursor, tabs)
-│   ├── catppuccin-mocha.conf# Catppuccin Mocha color palette
-│   ├── keymaps.conf         # Custom keybindings & passthrough mappings
+├── kitty/                   # Kitty terminal configuration with Claude Code support
+│   ├── kitty.conf           # Main configuration (window, font, tab bar, imports)
+│   ├── binds/               # Custom keybindings and "run Claude here"
+│   ├── tabs/                # Tab titles, AI status and Claude usage bars
+│   ├── themes/              # Noctalia colors
 │   └── README.md            # Detailed Kitty documentation
 ├── nvim/                    # Neovim (LazyVim) IDE configuration
 │   ├── init.lua             # Entrypoint bootstrapping lazy.nvim
@@ -37,7 +38,7 @@ Built with a consistent aesthetic using the **Catppuccin Mocha** palette, **JetB
 
 | Module | Description | Documentation |
 | :--- | :--- | :--- |
-| **🐱 Kitty** | Fast, GPU-accelerated terminal with custom top powerline tabs, cursor trail effects, window blur, and opacity. | [kitty/README.md](kitty/README.md) |
+| **🐱 Kitty** | Fast, GPU-accelerated terminal with a vertical tab bar that shows Claude Code's status, plan usage bars, a shortcut to run Claude in the current folder, cursor trail, and transparency. | [kitty/README.md](kitty/README.md) |
 | **💤 Neovim** | Modern LazyVim-based development environment with LSP, Snacks.nvim explorer, Antigravity AI assistant, and rich language support. | [nvim/README.md](nvim/README.md) |
 | **🐚 Zsh** | Fast, interactive shell with Oh My Zsh, Powerlevel10k theme, autosuggestions, syntax highlighting, and CLI tool integrations. | [zsh/README.md](zsh/README.md) |
 
@@ -47,10 +48,11 @@ Built with a consistent aesthetic using the **Catppuccin Mocha** palette, **JetB
 
 All configurations are crafted to work together harmoniously:
 
-- **Theme Palette**: [Catppuccin Mocha](https://github.com/catppuccin) is applied across both Kitty and Neovim with matching background opacity (`0.85`) and blur.
-- **Typography**: [JetBrainsMono Nerd Font](https://www.nerdfonts.com/font-downloads) is standardized for consistent glyphs and icons.
-- **Keyboard Synergy**:
-  - `Ctrl + Shift + H` & `Ctrl + Shift + L` are disabled (`no_op`) in `kitty/keymaps.conf` so the keystrokes pass directly to Neovim to switch buffers seamlessly.
+- **Theme**: Kitty takes its colors from [Noctalia](https://github.com/noctalia-dev/noctalia), with `0.6` background opacity. Neovim uses [Catppuccin Mocha](https://github.com/catppuccin/nvim) with a transparent background, so Kitty's background shows through.
+- **Typography**: Kitty uses the default monospace font. A Nerd Font, such as [JetBrainsMono Nerd Font](https://www.nerdfonts.com/font-downloads), is recommended for Neovim and Zsh icons.
+- **Claude Code**: Kitty shows each tab's AI status and your plan usage, and `Ctrl + Alt + Shift + F9` (or the Copilot key with Hyprland) runs Claude in the current folder. See [Claude Code Support](kitty/README.md#-claude-code-support).
+- **Keyboard**:
+  - `Ctrl + Shift + H` & `Ctrl + Shift + L` are Kitty defaults, so they don't reach Neovim for buffer switching. See [how to pass them through](kitty/README.md#neovim-buffer-switching).
   - Native undercurl escape codes enabled in Neovim display curly diagnostic underlines in Kitty.
 
 ---
@@ -59,9 +61,10 @@ All configurations are crafted to work together harmoniously:
 
 To run these configurations, ensure the following core tools are installed:
 
-- **Terminal**: [Kitty Terminal](https://sw.kovidgoyal.net/kitty/)
+- **Terminal**: [Kitty Terminal](https://sw.kovidgoyal.net/kitty/) >= `0.50.0`
+- **AI**: [Claude Code](https://claude.com/claude-code), for Kitty's Claude features
 - **Editor**: [Neovim](https://neovim.io/) >= `0.10.0`
-- **Shell**: [Zsh](https://www.zsh.org/) & [Oh My Zsh](https://ohmyz.sh/)
+- **Shell**: [Zsh](https://www.zsh.org/) & [Oh My Zsh](https://ohmyz.sh/); [Fish](https://fishshell.com/), which Kitty uses to run Claude in a new tab
 - **Font**: [JetBrainsMono Nerd Font](https://www.nerdfonts.com/font-downloads) (v3.0+)
 - **System Tools**: `git`, `ripgrep`, `fd-find`, `build-essential` / `gcc`, `bat`, `fzf`, `stow`
 - **Runtimes**: Node.js (>= 18), Python 3 & `python3-venv`
@@ -71,6 +74,8 @@ To run these configurations, ensure the following core tools are installed:
 sudo apt update
 sudo apt install -y zsh kitty neovim git ripgrep fd-find build-essential python3 python3-venv nodejs npm stow bat fzf
 ```
+
+Your distribution's `kitty` package may be older than `0.50.0`. Check with `kitty --version`, and use the [official installer](https://sw.kovidgoyal.net/kitty/binary/) if needed.
 
 ---
 
@@ -119,9 +124,12 @@ ln -s ~/dotfiles/kitty ~/.config/kitty
 ln -s ~/dotfiles/nvim ~/.config/nvim
 ```
 
-### 3. Launch & Verify
+### 3. Connect Claude Code to Kitty
+The usage bars need a `statusLine` entry in `~/.claude/settings.json`. See [Connect Claude Code](kitty/README.md#2-connect-claude-code).
+
+### 4. Launch & Verify
 - **Zsh**: Reload your shell session with `source ~/.zshrc`.
-- **Kitty**: Launch Kitty or reload an existing session with `Ctrl + Shift + F5`.
+- **Kitty**: Restart Kitty, run `claude`, and check that the tab shows its status.
 - **Neovim**: Open `nvim`. Plugins and Tree-sitter parsers will bootstrap automatically on first launch. Run `:checkhealth` to verify tool installations.
 
 ---
