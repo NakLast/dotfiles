@@ -4,3 +4,6 @@
 
 vim.cmd([[let &t_Cs = "\e[4:3m"]])
 vim.cmd([[let &t_Ce = "\e[4:0m"]])
+
+-- Neovim set up python lsp with Pyrefly
+vim.g.lazyvim_python_lsp = "pyrefly"
