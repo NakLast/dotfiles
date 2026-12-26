@@ -13,3 +13,6 @@ set -gx EDITOR nvim
 
 # Initialize zoxide after setting the variable
 zoxide init fish --cmd cd | source
+
+# use bat when typing cat
+alias cat='bat'
