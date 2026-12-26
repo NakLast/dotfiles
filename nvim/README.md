@@ -13,7 +13,6 @@ A modern, fast, and feature-rich Neovim configuration built on top of [LazyVim](
   - Centered floating terminal (80% width/height with rounded borders).
   - Fast file and live-grep pickers (`<leader><space>` and `<leader>/`).
 - **💬 Quiet & Clean Notifications**: [noice.nvim](https://github.com/folke/noice.nvim) filtering duplicate or uninformative LSP notifications with bordered documentation popups.
-- **🤖 Integrated AI Assistant**: [antigravity.nvim](https://github.com/google-deepmind) companion integration for inline assistance, code explanation, and terminal interaction.
 - **🧠 Full Language Ecosystem**:
   - **Python**: Pyright with automatic root `.venv` discovery, formatting via Black, and `venv-selector`.
   - **Web / Frontend**: TypeScript, OXC, Tailwind CSS, Prettier, and ESLint.
@@ -147,13 +146,6 @@ Leader key is set to `<Space>`. Press `<leader>` and pause to view the interacti
 | :--- | :--- | :--- |
 | `<C-a>` | Normal | Select all text in current buffer (`gg<S-v>G`) |
 
-### AI Assistant (Antigravity)
-| Key | Mode | Description |
-| :--- | :--- | :--- |
-| `<leader>ag` | Normal | Toggle Antigravity assistant panel |
-| `<leader>aa` | Visual | Send current selection to Antigravity |
-| `<Esc><Esc>` | Terminal | Exit terminal mode to normal mode |
-
 ### Navigation & Explorer (Snacks.nvim)
 | Key | Mode | Description |
 | :--- | :--- | :--- |
@@ -179,7 +171,6 @@ nvim/
     │   ├── lazy.lua         # lazy.nvim setup, Catppuccin Mocha default, plugin disables
     │   └── options.lua      # General vim options (terminal undercurl escape codes)
     └── plugins/
-        ├── antigravity.lua  # Antigravity AI companion integration
         ├── colorsheme.lua   # Catppuccin theme transparency override
         ├── noice.lua        # UI notification filters and bordered LSP docs
         ├── python.lua       # Pyright LSP with automatic .venv discovery
@@ -209,7 +200,6 @@ Extras can be enabled or disabled interactively:
 ## 🔧 Notes & Troubleshooting
 
 - **Python Virtualenv**: Pyright is configured to automatically discover `.venv` at project root (`venvPath = "."`, `venv = ".venv"`). Create your environment in the project directory using `python3 -m venv .venv`.
-- **Antigravity CLI**: `lua/plugins/antigravity.lua` launches `agy` via `antigravity.nvim`. Ensure `agy` is installed and accessible in your `$PATH`.
 - **Terminal Undercurl**: `lua/config/options.lua` defines undercurl escape sequences (`&t_Cs` and `&t_Ce`). Paired with Kitty terminal, undercurl diagnostics display with native curly underlines.
 - **WakaTime API Key**: On your first file save, `vim-wakatime` will prompt for your API key if `~/.wakatime.cfg` is not yet configured.
 
